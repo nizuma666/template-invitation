@@ -1,0 +1,144 @@
+{
+  "section1": {
+    "title": "The Wedding Of",
+    "name": "Aruna & Bara",
+    "date": "Sabtu, 12 Desember 2026",
+    "dateShort": "12.12.2026",
+    "inviteTo": "Kepada Yth.",
+    "inviteName": "Bapak/Ibu/Saudara/i"
+  },
+  "section2": {
+    "kicker": "Mempelai",
+    "title": "Dua Insan, Satu Cinta",
+    "desc": "Dengan menyebut nama Allah Yang Maha Pengasih, kami mempersatukan dua hati dalam ikatan suci.",
+    "couple": [
+      {
+        "name": "Aruna Larasati",
+        "ref": "Putri dari",
+        "parents": "Bpk. Handoko Wijaya & Ibu Sari Puspita",
+        "ig": "aruna.larasati",
+        "img": "/bluenara/brideProfile.png"
+      },
+      {
+        "name": "Bara Adhitama",
+        "ref": "Putra dari",
+        "parents": "Bpk. Bambang Adhitama & Ibu Retno Wulandari",
+        "ig": "bara.adhitama",
+        "img": "/bluenara/groomProfile.png"
+      }
+    ]
+  },
+  "section3": {
+    "desc": "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram di sisinya, dan dijadikan-Nya rasa kasih dan sayang di antara kamu.",
+    "source": "Q.S. Ar-Rum: 21"
+  },
+  "section4": {
+    "kicker": "Save The Date",
+    "title": "Rangkaian Acara",
+    "desc": "Dengan memohon rahmat dan ridho Allah SWT, kami akan mengadakan pernikahan pada:",
+    "countdownDate": "2026-12-12T08:00:00",
+    "events": [
+      {
+        "title": "Akad Nikah",
+        "date": "Sabtu, 12 Desember 2026",
+        "time": "08.00 - 11.00 WIB",
+        "address": "Kediaman Keluarga Bpk. Handoko Wijaya",
+        "city": "Jl. Melati Indah No. 12, Bandung",
+        "mapLink": "https://maps.app.goo.gl/8w6CskV7inVUunUv8"
+      },
+      {
+        "title": "Resepsi",
+        "date": "Sabtu, 12 Desember 2026",
+        "time": "12.00 - 15.00 WIB",
+        "address": "Gedung Serbaguna Bluenara Hall",
+        "city": "Jl. Asia Afrika No. 8, Bandung",
+        "mapLink": "https://maps.app.goo.gl/8w6CskV7inVUunUv8"
+      }
+    ]
+  },
+  "section5": {
+    "kicker": "Kisah Kami",
+    "title": "Perjalanan Cinta",
+    "desc": "Setiap pertemuan adalah takdir, dan kisah kami dimulai dari hal-hal sederhana yang penuh makna.",
+    "stories": [
+      {
+        "title": "Pertemuan Pertama",
+        "description": "Berawal dari sebuah acara kampus, obrolan singkat berubah menjadi percakapan yang tak pernah habis.",
+        "imageUrl": "/bluenara/gallery1.png"
+      },
+      {
+        "title": "Tumbuh Bersama",
+        "description": "Cinta kami tumbuh bukan dari kesempurnaan, melainkan dari pengertian, kesabaran, dan mimpi yang sama.",
+        "imageUrl": "/bluenara/gallery2.png"
+      },
+      {
+        "title": "Melangkah Bersama",
+        "description": "Kini kami melangkah ke babak baru, membangun rumah kecil yang penuh rasa syukur.",
+        "imageUrl": "/bluenara/gallery3.png"
+      }
+    ]
+  },
+  "section6": {
+    "kicker": "Momen",
+    "title": "Galeri Kenangan",
+    "desc": "Potret kebahagiaan yang kami abadikan dengan penuh rasa.",
+    "gallery": [
+      { "src": "/bluenara/gallery1.png" },
+      { "src": "/bluenara/gallery2.png" },
+      { "src": "/bluenara/gallery3.png" },
+      { "src": "/bluenara/brideGroom.png" }
+    ]
+  },
+  "section7": {
+    "kicker": "Tanda Kasih",
+    "title": "Wedding Gift",
+    "desc": "Kehadiran dan doa Anda adalah hadiah terindah. Bila ingin berbagi kasih, kami sediakan cara berikut:",
+    "sheetTitle": "Dengan penuh rasa syukur",
+    "card": [
+      {
+        "bank": "BCA",
+        "name": "Aruna Larasati",
+        "rekening": "1234 5678 9876 5431"
+      },
+      {
+        "bank": "BRI",
+        "name": "Bara Adhitama",
+        "rekening": "9876 5432 1098 7654"
+      }
+    ]
+  },
+  "section8": {
+    "kicker": "Kehadiran",
+    "title": "Konfirmasi Kehadiran",
+    "desc": "Hadirmu membuat momen bahagia ini semakin sempurna.",
+    "emptyText": "Jadilah yang pertama mengirim ucapan.",
+    "button": "Konfirmasi Kehadiran",
+    "form": {
+      "name": {
+        "label": "Nama",
+        "placeholder": "Nama Anda"
+      },
+      "attendance": {
+        "label": "Kehadiran",
+        "options": [
+          { "label": "Ya, hadir", "value": "Hadir" },
+          { "label": "Tidak hadir", "value": "Tidak" }
+        ]
+      },
+      "message": {
+        "label": "Pesan",
+        "placeholder": "Tulis ucapan dan doa"
+      },
+      "button": "Kirim Pesan"
+    }
+  },
+  "section9": {
+    "kicker": "See You There",
+    "title": "Terima Kasih",
+    "desc": "Tiada kata yang lebih indah selain terima kasih atas doa, cinta, dan dukungan yang telah diberikan untuk kami.",
+    "couple": "Aruna & Bara",
+    "instagram": "arunara",
+    "website": "arunara.id",
+    "credit": "Dibuat dengan cinta oleh Arunara"
+  }
+}

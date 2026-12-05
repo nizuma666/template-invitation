@@ -77,6 +77,13 @@
     --color-brown-background: #FEFDFBCC ;
   --color-javanera: #744F45;
   --color-javanera-accent: #A0583A;
+  --color-bluenara: #3E6379;
+  --color-bluenara-light: #A9C3D2;
+  --color-bluenara-dark: #1E3A4C;
+  --color-bluenara-background: #EAF1F5;
+  --color-bluenara-cream: #F6F2EA;
+  --color-bluenara-gold: #B9A183;
+  --color-bluenara-green: #6E8B74;
 }
 
 body {

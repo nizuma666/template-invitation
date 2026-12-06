@@ -19,7 +19,7 @@ const bloom = (delay: number) => ({
 
 export default function CoupleCard({ img, name, parents, from }: CoupleCardProps) {
     return (
-        <Reveal from={from} className="relative w-full aspect-[5/6] rounded-2xl overflow-hidden border-2 border-white/80 shadow-md">
+        <Reveal from={from} className="relative w-full aspect-[500/605] rounded-[4%_/_3.3%] overflow-hidden shadow-md">
             <Image src={img} alt={name} fill sizes="(max-width: 448px) 90vw, 400px" className="object-cover" />
             <div className="absolute inset-x-3 bottom-3">
                 <div className="relative rounded-xl bg-white/70 backdrop-blur-sm px-4 py-3 text-center">

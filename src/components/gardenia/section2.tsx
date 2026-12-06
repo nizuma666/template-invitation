@@ -31,8 +31,8 @@ export default function Section2() {
             </Reveal>
 
             <div className="flex flex-col gap-4 mt-6">
-                <CoupleCard img="/gardenia/Foto.svg" name="Amara Andini Sejati" parents="Putri Kedua dari Bapak H. Ahmad Fauzi dan Ibu Hj. Nurhayati" from="left" />
-                <CoupleCard img="/gardenia/Foto_2.svg" name="Bayu Aji Baskara" parents="Putra Kedua dari Bapak H. Ahmad Fauzi dan Ibu Hj. Nurhayati" from="right" />
+                <CoupleCard img="/gardenia/pasangan_prempuan.svg" name="Amara Andini Sejati" parents="Putri Kedua dari Bapak H. Ahmad Fauzi dan Ibu Hj. Nurhayati" from="left" />
+                <CoupleCard img="/gardenia/pasangan_laki_laki.svg" name="Bayu Aji Baskara" parents="Putra Kedua dari Bapak H. Ahmad Fauzi dan Ibu Hj. Nurhayati" from="right" />
             </div>
         </section>
     )

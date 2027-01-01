@@ -85,20 +85,26 @@ export default function Section7() {
                     <Image src={Logo} alt="Arunara" width={175} height={32} />
                     <p className="text-white text-sm">Awal dari Setiap Momen Indah</p>
                     <div className="flex gap-4 items-center">
-                        <motion.div
+                        <motion.a
                             variants={fadeUp}
-                            className="bg-rose4 flex gap-1 items-center text-rose1 font-semibold px-2 py-1 rounded-2xl"
+                            href="https://www.instagram.com/arunara.undangan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-rose4 flex gap-1 items-center text-rose1 font-semibold px-2 py-1 rounded-2xl hover:scale-105 transition cursor-pointer"
                         >
                             <Image src={instagram} alt="arunara" width={18} height={18} />
                             arunara
-                        </motion.div>
-                        <motion.div
+                        </motion.a>
+                        <motion.a
                             variants={fadeUp}
-                            className="bg-rose4 flex gap-1 items-center text-rose1 font-semibold px-2 py-1 rounded-2xl"
+                            href="https://arunara.id"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-rose4 flex gap-1 items-center text-rose1 font-semibold px-2 py-1 rounded-2xl hover:scale-105 transition cursor-pointer"
                         >
                             <Globe width={16} height={16} />
                             arunara.id
-                        </motion.div>
+                        </motion.a>
                     </div>
                 </motion.div>
             </motion.div>

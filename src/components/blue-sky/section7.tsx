@@ -2,7 +2,6 @@
 import bgFooter from "!/peach-love/bgFooter.png"
 import Image from "next/image"
 import Logo from "!/peach-love/Arunara.svg"
-import instagram from "!/peach-love/instagram.svg"
 import { Globe } from "lucide-react"
 import { motion, useInView, Variants } from "motion/react"
 import { useRef } from "react"
@@ -88,20 +87,26 @@ export default function Section7() {
                     <Image src={Logo} alt="Arunara" width={175} height={32} />
                     <p className="text-white text-sm">The Beginning of Every Beautiful Moment</p>
                     <div className="flex gap-4 items-center">
-                        <motion.div
+                        <motion.a
                             variants={fadeUp}
-                            className="bg-white flex gap-1 items-center text-[#629BC0] font-semibold px-2 py-1 rounded-2xl"
+                            href="https://www.instagram.com/arunara.undangan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-white flex gap-1 items-center text-[#629BC0] font-semibold px-2 py-1 rounded-2xl hover:scale-105 transition cursor-pointer"
                         >
                             <InstagramLogoIcon size={18} className="text-[#629BC0]" />
                             arunara
-                        </motion.div>
-                        <motion.div
+                        </motion.a>
+                        <motion.a
                             variants={fadeUp}
-                            className="bg-white flex gap-1 items-center text-[#629BC0] font-semibold px-2 py-1 rounded-2xl"
+                            href="https://arunara.id"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-white flex gap-1 items-center text-[#629BC0] font-semibold px-2 py-1 rounded-2xl hover:scale-105 transition cursor-pointer"
                         >
                             <Globe width={16} height={16} />
                             arunara.id
-                        </motion.div>
+                        </motion.a>
                     </div>
                 </motion.div>
             </motion.div>

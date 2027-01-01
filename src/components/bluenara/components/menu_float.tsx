@@ -30,7 +30,7 @@ export default function MenuFloat() {
       <div className="w-full max-w-[412px] px-4 pb-10">
         <nav
           aria-label="Navigasi undangan"
-          className="pointer-events-auto flex h-16 items-center justify-center gap-3 rounded-[12px] bg-white px-4 py-2 shadow-[0_0_15px_rgba(0,0,0,0.10)]"
+          className="pointer-events-auto flex h-14 w-full items-center justify-between gap-1.5 rounded-[12px] bg-white px-2 py-2 shadow-[0_0_15px_rgba(0,0,0,0.10)] min-[412px]:h-16 min-[412px]:gap-3 min-[412px]:px-4"
         >
           {menuItems.map(({ id, label, Icon }) => (
             <button
@@ -39,9 +39,14 @@ export default function MenuFloat() {
               onClick={() => handleScroll(id)}
               aria-label={label}
               title={label}
-              className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.4px] border-white bg-bluenara-blue text-white transition-all duration-200 hover:bg-bluenara-navy active:scale-90"
+              className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.4px] border-white bg-bluenara-blue text-white transition-all duration-200 hover:bg-bluenara-navy active:scale-90 min-[412px]:size-12"
             >
-              <Icon size={27} strokeWidth={2} aria-hidden="true" />
+              <Icon
+                size={22}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="size-[22px] min-[412px]:size-[27px]"
+              />
             </button>
           ))}
         </nav>

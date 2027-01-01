@@ -28,14 +28,24 @@ export default function Section7() {
                     <p className="text-sm">The Dawn of Every Beautiful Moment</p>
                 </Reveal>
                 <Reveal delay={1.25} className="flex gap-3 mt-5">
-                    <div className="flex gap-1.5 items-center bg-white text-gardenia rounded-full px-3 py-1.5 text-base font-medium">
+                    <a
+                        href="https://www.instagram.com/arunara.undangan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex gap-1.5 items-center bg-white text-gardenia rounded-full px-3 py-1.5 text-base font-medium hover:scale-105 transition cursor-pointer"
+                    >
                         <InstagramLogoIcon size={20} />
                         arunara
-                    </div>
-                    <div className="flex gap-1.5 items-center bg-white text-gardenia rounded-full px-3 py-1.5 text-base font-medium">
+                    </a>
+                    <a
+                        href="https://arunara.id"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex gap-1.5 items-center bg-white text-gardenia rounded-full px-3 py-1.5 text-base font-medium hover:scale-105 transition cursor-pointer"
+                    >
                         <Globe width={20} height={20} />
                         arunara.id
-                    </div>
+                    </a>
                 </Reveal>
             </div>
         </footer>

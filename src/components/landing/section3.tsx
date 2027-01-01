@@ -6,6 +6,9 @@ import card1 from "!/landing/card1.png"
 import card2 from "!/landing/card2.png"
 import card3 from "!/landing/card3.png"
 import card4 from "!/landing/card4.png"
+import card5 from "!/landing/card5.png"
+import card6 from "!/landing/card6.png"
+import card7 from "!/landing/card7.png"
 
 // dataTemplates.js
 export const templates = [
@@ -35,16 +38,43 @@ export const templates = [
         disc: "Rp 125.0000",
         category: "premium",
         url: 'https://arunara.id/peach-love'
+    },
+    {
+        id: 4,
+        img: card4,
+        title: "Blue Sky",
+        price: "Rp 120.000",
+        disc: "Rp 150.0000",
+        category: "premium",
+        url: 'https://arunara.id/blue-sky'
+    },
+    {
+        id: 5,
+        img: card5,
+        title: "Bluenara",
+        price: "Rp 120.000",
+        disc: "Rp 150.0000",
+        category: "premium",
+        url: 'https://arunara.id/bluenara'
+    },
+    {
+        id: 6,
+        img: card6,
+        title: "Javanera",
+        price: "Rp 120.000",
+        disc: "Rp 150.0000",
+        category: "premium",
+        url: 'https://arunara.id/javanera'
+    },
+    {
+        id: 7,
+        img: card7,
+        title: "Bumirenjana",
+        price: "Rp 120.000",
+        disc: "Rp 150.0000",
+        category: "premium",
+        url: 'https://arunara.id/bumi-renjana'
     }
-    // {
-    //     id: 4,
-    //     img: card4,
-    //     title: "Blue Sky",
-    //     price: "Rp 69.000",
-    //     disc: "Rp 125.0000",
-    //     category: "premium",
-    //     url: ''
-    // }
 ];
 
 const Section3 = ({ id }: { id: string }) => {
@@ -95,16 +125,20 @@ const Section3 = ({ id }: { id: string }) => {
                     </button>
                 ))}
             </div> */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div className="flex w-full flex-wrap items-center justify-center gap-4 lg:gap-6">
                 {filteredTemplates.map((item) => (
-                    <Card
+                    <div
                         key={item.id}
-                        img={item.img}
-                        title={item.title}
-                        price={item.price}
-                        disc={item.disc}
-                        url={item.url}
-                    />
+                        className="w-[calc(50%_-_8px)] sm:w-[calc((100%_-_32px)/3)] lg:w-[calc(25%_-_18px)]"
+                    >
+                        <Card
+                            img={item.img}
+                            title={item.title}
+                            price={item.price}
+                            disc={item.disc}
+                            url={item.url}
+                        />
+                    </div>
                 ))}
             </div>
         </section>

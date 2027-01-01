@@ -1,58 +1,116 @@
 "use client";
 import Image from "next/image";
+import { Fragment } from "react";
 import { motion } from "motion/react";
-import SectionHeading from "./components/section_heading";
-import { InstagramLogoIcon } from "@phosphor-icons/react";
+import FloralLeft from "!/bluenara/floral-left.png";
+import FloralRight from "!/bluenara/floral-right.png";
+import IndicatorDots from "./components/indicator_dots";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export default function Section2({ content }: { content: any }) {
   const couple = content?.couple ?? [];
 
   return (
-    <section id="couple" className="w-full bg-white py-16 px-6 flex flex-col items-center overflow-hidden">
-      <SectionHeading
-        kicker={content?.kicker ?? "Mempelai"}
-        title={content?.title ?? "Dua Insan, Satu Cinta"}
-        description={content?.desc}
-        className="mb-12"
-      />
-
-      {couple.map((person: any, index: number) => (
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, x: index % 2 === 0 ? 60 : -60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className={`flex flex-col items-center ${index > 0 ? "mt-16" : ""}`}
+    <section id="couple" className="flex w-full flex-col items-center overflow-hidden bg-white py-[60px]">
+      <div className="flex w-full max-w-[412px] flex-col items-center gap-4 px-6 text-center">
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="font-charmonman text-[24px] font-bold leading-[30px] text-neutral-text5"
         >
-          <div className="bg-white p-3 rounded-[28px] shadow-xl shadow-bluenara/10 border border-bluenara-light/40">
-            <div className="relative w-[240px] h-[280px] overflow-hidden rounded-[20px]">
-              <Image src={person.img} alt={person.name} fill className="object-cover" />
-            </div>
-          </div>
-
-          <h3 className="mt-6 font-playfair text-bluenara-dark text-[26px] font-semibold text-center">
-            {person.name}
-          </h3>
-          <p className="font-corsiva text-bluenara text-lg">{person.ref}</p>
-          <p className="font-quicksand text-neutral-text4 text-sm font-medium text-center max-w-[280px]">
-            {person.parents}
-          </p>
-
-          {person.ig ? (
-            <a
-              href={`https://instagram.com/${person.ig}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-bluenara text-xs font-medium"
-            >
-              <InstagramLogoIcon size={16} />
-              @{person.ig}
-            </a>
-          ) : null}
+          {content?.title}
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          className="max-w-[364px] font-akatab text-[16px] font-normal leading-[21.9px] text-neutral-text4"
+        >
+          {String(content?.desc ?? "").replaceAll("/", "/\u200b")}
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <IndicatorDots />
         </motion.div>
-      ))}
+      </div>
+
+      <div className="mt-4 flex w-full max-w-[412px] flex-col items-center">
+        {couple.map((person: any, index: number) => (
+          <Fragment key={person.name ?? index}>
+            {index > 0 ? (
+              <motion.span
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                aria-hidden="true"
+                className="my-4 font-charmonman text-[64px] font-bold leading-[121.6px] text-bluenara-blue"
+              >
+                &amp;
+              </motion.span>
+            ) : null}
+
+            <div className="relative flex h-[342px] w-full items-start justify-center overflow-hidden">
+              <motion.div
+                initial={{ opacity: 0, x: -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute bottom-0 left-0 z-0"
+              >
+                <Image src={FloralLeft} alt="" className="h-[182px] w-auto" />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
+                className="pointer-events-none absolute bottom-0 right-0 z-0"
+              >
+                <Image src={FloralRight} alt="" className="h-[182px] w-auto" />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+                className="relative z-10 h-[320px] w-[253px] overflow-hidden rounded-t-[300px] border-4 border-white bg-bluenara-pale shadow-[0_0_15px_rgba(0,0,0,0.08)]"
+              >
+                <Image
+                  src={person.img}
+                  alt={person.name}
+                  fill
+                  sizes="253px"
+                  className="object-cover"
+                />
+              </motion.div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              className="flex w-full flex-col items-center gap-2 px-6 text-center"
+            >
+              <h3 className="font-charmonman text-[24px] font-bold leading-[30px] text-neutral-text5">
+                {person.name}
+              </h3>
+              <p className="font-akatab text-[16px] font-normal leading-[21.9px] text-neutral-text4">
+                {person.ref} {person.parents}
+              </p>
+            </motion.div>
+          </Fragment>
+        ))}
+      </div>
     </section>
   );
 }

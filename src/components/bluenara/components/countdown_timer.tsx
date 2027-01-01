@@ -1,35 +1,39 @@
 "use client";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
 
 interface CountdownTimerProps {
-  targetDate: string | Date;
+  targetDate: string;
 }
 
-const computeTimeLeft = (targetDate: string | Date) => {
-  const difference = +new Date(targetDate) - +new Date();
-  let timeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
 
-  if (difference > 0) {
-    timeLeft = {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-      minutes: Math.floor((difference / (1000 * 60)) % 60),
-      seconds: Math.floor((difference / 1000) % 60),
-    };
-  }
+const emptyTimeLeft: TimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-  return timeLeft;
+const computeTimeLeft = (targetDate: string): TimeLeft => {
+  const difference = +new Date(targetDate) - Date.now();
+
+  if (difference <= 0) return emptyTimeLeft;
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / (1000 * 60)) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
 };
 
 export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
-  const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(targetDate));
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(emptyTimeLeft);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(computeTimeLeft(targetDate));
-    }, 1000);
-
+    const update = () => setTimeLeft(computeTimeLeft(targetDate));
+    update();
+    const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, [targetDate]);
 
@@ -41,21 +45,17 @@ export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
   ];
 
   return (
-    <div className="flex gap-2.5 justify-center w-full">
-      {items.map((item, index) => (
-        <motion.div
+    <div className="flex items-center justify-center gap-2" role="timer" aria-label="Hitung mundur acara">
+      {items.map((item) => (
+        <div
           key={item.label}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
-          className="flex flex-col items-center justify-center w-[64px] py-3 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/40 text-white"
+          className="flex size-[58px] flex-col items-center justify-center rounded-full border border-bluenara-blue bg-bluenara-blue text-white"
         >
-          <span className="text-xl font-semibold leading-none font-manrope">
+          <span className="font-akatab text-[24px] font-bold leading-[24px] tabular-nums">
             {String(item.value).padStart(2, "0")}
           </span>
-          <span className="text-[11px] mt-1.5 text-white/80">{item.label}</span>
-        </motion.div>
+          <span className="font-akatab text-[12px] font-medium leading-[16.4px]">{item.label}</span>
+        </div>
       ))}
     </div>
   );

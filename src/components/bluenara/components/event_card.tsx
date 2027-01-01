@@ -1,57 +1,66 @@
 "use client";
+import Image from "next/image";
 import { motion } from "motion/react";
-import { MapPin, CalendarBlank } from "@phosphor-icons/react";
+import { MapPin } from "lucide-react";
+import IconRings from "!/bluenara/icon-rings.svg";
+import IconCheers from "!/bluenara/icon-cheers.svg";
 
 interface EventCardProps {
   title: string;
+  icon?: string;
   date: string;
   time: string;
   address: string;
-  city: string;
   mapLink?: string;
+  buttonLabel?: string;
 }
 
-export default function EventCard({ title, date, time, address, city, mapLink }: EventCardProps) {
+export default function EventCard({
+  title,
+  icon,
+  date,
+  time,
+  address,
+  mapLink,
+  buttonLabel = "Buka Maps",
+}: EventCardProps) {
+  const iconSrc = icon === "cheers" ? IconCheers : IconRings;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-bluenara via-bluenara to-bluenara-dark text-white p-6 shadow-lg"
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="flex w-full flex-col items-center gap-4 rounded-[16px] bg-bluenara-blue px-4 py-6"
     >
-      <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-white/10" />
-      <div className="absolute -left-8 -bottom-10 w-24 h-24 rounded-full bg-white/5" />
-
-      <p className="font-corsiva text-2xl text-bluenara-cream">{title}</p>
-
-      <div className="mt-3 flex items-center gap-2 text-white/90 text-sm">
-        <CalendarBlank size={18} weight="fill" />
-        <span>{date}</span>
+      <div className="flex items-center justify-center gap-2">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
+          <Image src={iconSrc} alt="" width={32} height={32} className="size-8" />
+        </span>
+        <h3 className="font-akatab text-[16px] font-semibold leading-[21.9px] text-white">{title}</h3>
       </div>
-      <p className="mt-1 text-white/70 text-sm">{time}</p>
 
-      <div className="mt-4 border-t border-white/20 pt-4">
-        <div className="flex items-start gap-2 text-sm">
-          <MapPin size={18} weight="fill" className="mt-0.5 shrink-0" />
-          <div>
-            <p className="text-white/90 leading-snug">{address}</p>
-            <p className="text-white/60 text-xs mt-0.5">{city}</p>
-          </div>
-        </div>
+      <div className="h-px w-full bg-white" />
 
-        {mapLink ? (
-          <a
-            href={mapLink}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/95 text-bluenara-dark px-4 py-2 text-xs font-semibold hover:bg-white transition-colors"
-          >
-            <MapPin size={14} weight="fill" />
-            Lihat Lokasi
-          </a>
-        ) : null}
+      <div className="flex flex-col items-center gap-2 text-center">
+        <p className="font-akatab text-[24px] font-bold leading-[32.9px] text-white">{date}</p>
+        <p className="font-akatab text-[16px] font-bold leading-[21.9px] text-white">{time}</p>
       </div>
+
+      <p className="text-center font-akatab text-[16px] font-normal leading-[21.9px] text-white">{address}</p>
+
+      {mapLink ? (
+        <a
+          href={mapLink}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-[38px] items-center justify-center gap-2 rounded-[8px] bg-white px-4 py-2 font-quicksand text-[16px] font-semibold leading-[22px] text-neutral-text5 transition-colors duration-200 hover:bg-bluenara-pale/40 active:scale-[0.97]"
+        >
+          <MapPin size={16} strokeWidth={2} aria-hidden="true" />
+          {buttonLabel}
+        </a>
+      ) : null}
     </motion.div>
   );
 }

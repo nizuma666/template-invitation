@@ -1,55 +1,51 @@
 "use client";
-import { useState } from "react";
-import { Plus, X, Heart, Calendar, Image as ImageIcon, Gift, Mail } from "lucide-react";
+import { motion } from "motion/react";
+import { Calendar, Gift, Heart, Home, Image as ImageIcon, SquarePen } from "lucide-react";
 
-const MenuFloat = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const menuItems = [
+  { id: "hero", label: "Beranda", Icon: Home },
+  { id: "couple", label: "Mempelai", Icon: Heart },
+  { id: "acara", label: "Acara", Icon: Calendar },
+  { id: "gallery", label: "Galeri", Icon: ImageIcon },
+  { id: "gift", label: "Hadiah", Icon: Gift },
+  { id: "rsvp", label: "RSVP", Icon: SquarePen },
+];
 
+export default function MenuFloat() {
   const handleScroll = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.pageYOffset + 10;
-      window.scrollTo({ top: y, behavior: "smooth" });
+    if (id === "hero") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const menuItems = [
-    { id: "couple", icon: <Heart size={22} strokeWidth={2.5} />, label: "Mempelai" },
-    { id: "acara", icon: <Calendar size={22} strokeWidth={2.5} />, label: "Acara" },
-    { id: "gallery", icon: <ImageIcon size={22} strokeWidth={2.5} />, label: "Gallery" },
-    { id: "gift", icon: <Gift size={22} strokeWidth={2.5} />, label: "Gift" },
-    { id: "rsvp", icon: <Mail size={22} strokeWidth={2.5} />, label: "RSVP" },
-  ];
-
   return (
-    <div className="fixed bottom-10 right-6 flex flex-col items-center gap-3 z-30">
-      <div
-        className={`flex flex-col gap-3 transition-all duration-300 ease-in-out origin-bottom ${
-          isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-90 translate-y-8 pointer-events-none"
-        }`}
-      >
-        {menuItems.map((item) => (
-          <button
-            onClick={() => handleScroll(item.id)}
-            key={item.id}
-            title={item.label}
-            aria-label={item.label}
-            className="w-12 h-12 cursor-pointer bg-bluenara rounded-full flex items-center justify-center text-white shadow-md active:scale-90 transition-transform border-2 border-white hover:bg-bluenara-dark"
-          >
-            {item.icon}
-          </button>
-        ))}
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-center lg:justify-end"
+    >
+      <div className="w-full max-w-[412px] px-4 pb-10">
+        <nav
+          aria-label="Navigasi undangan"
+          className="pointer-events-auto flex h-16 items-center justify-center gap-3 rounded-[12px] bg-white px-4 py-2 shadow-[0_0_15px_rgba(0,0,0,0.10)]"
+        >
+          {menuItems.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => handleScroll(id)}
+              aria-label={label}
+              title={label}
+              className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[2.4px] border-white bg-bluenara-blue text-white transition-all duration-200 hover:bg-bluenara-navy active:scale-90"
+            >
+              <Icon size={27} strokeWidth={2} aria-hidden="true" />
+            </button>
+          ))}
+        </nav>
       </div>
-
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Tutup menu" : "Buka menu"}
-        className="w-14 h-14 cursor-pointer bg-bluenara-dark rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-all duration-300 border-2 border-white"
-      >
-        {isOpen ? <X size={30} strokeWidth={2.5} /> : <Plus size={30} strokeWidth={2.5} />}
-      </button>
-    </div>
+    </motion.div>
   );
-};
-
-export default MenuFloat;
+}

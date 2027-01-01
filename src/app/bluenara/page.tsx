@@ -7,14 +7,13 @@ import Section5 from "@/components/bluenara/section5";
 import Section6 from "@/components/bluenara/section6";
 import Section7 from "@/components/bluenara/section7";
 import Section8 from "@/components/bluenara/section8";
-import Section9 from "@/components/bluenara/section9";
 import Outside from "@/components/bluenara/outside";
 import MenuFloat from "@/components/bluenara/components/menu_float";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import onMusic from "!/bumi-renjana/music-on.svg";
-import offMusic from "!/bumi-renjana/music-off.svg";
+import onMusic from "!/bluenara/music-on.svg";
+import offMusic from "!/bluenara/music-off.svg";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import content from "./content.json";
 
@@ -37,16 +36,16 @@ export default function Bluenara() {
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const audio = new Audio("/music/backsound.mp3");
     audio.loop = true;
     audioRef.current = audio;
 
     const playAudio = async () => {
       try {
-        if (isOpen) {
-          await audio.play();
-          setIsPlaying(true);
-        }
+        await audio.play();
+        setIsPlaying(true);
       } catch {
         console.warn("Autoplay diblokir browser, tunggu interaksi user.");
         setIsPlaying(false);
@@ -71,83 +70,89 @@ export default function Bluenara() {
     };
   }, [isOpen]);
 
-  const handleToggleMusic = () => {
-    if (!audioRef.current) return;
+  const handleToggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
     if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+      audio.pause();
+      setIsPlaying(false);
+      return;
     }
-    setIsPlaying(!isPlaying);
+
+    try {
+      await audio.play();
+      setIsPlaying(true);
+    } catch {
+      setIsPlaying(false);
+    }
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="w-full lg:flex relative min-h-dvh">
+      <div className="relative flex min-h-dvh w-full bg-white lg:flex">
         <Outside name={content?.section1?.name} date={content?.section1?.dateShort} />
-        <div className="w-full max-w-md mx-auto shrink-0 relative">
+
+        <main className="relative mx-auto w-full max-w-[412px] shrink-0 lg:mx-0 lg:w-[412px]">
           <AnimatePresence>
             {isOpen && (
-              <motion.button
-                onClick={handleToggleMusic}
-                aria-label={isPlaying ? "Matikan musik" : "Putar musik"}
-                className="fixed bottom-40 left-5 z-[99] rounded-full shadow-lg hover:scale-105 transition-transform cursor-pointer"
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.1 }}
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: 2.5 }}
+                className="pointer-events-none fixed inset-x-0 bottom-40 z-[99] flex justify-center lg:justify-end"
               >
-                <AnimatePresence mode="wait">
-                  {isPlaying ? (
-                    <motion.div
-                      key="onMusic"
-                      initial={{ opacity: 0, scale: 0.8, rotate: -45 }}
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={{ opacity: 0, scale: 0.8, rotate: 45 }}
-                      transition={{ duration: 0.4, ease: "easeOut" }}
-                    >
-                      <Image src={onMusic} alt="" width={40} height={40} className="animate-spin-slow" />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="offMusic"
-                      initial={{ opacity: 0, scale: 0.8, rotate: 45 }}
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={{ opacity: 0, scale: 0.8, rotate: -45 }}
-                      transition={{ duration: 0.4, ease: "easeOut" }}
-                    >
-                      <Image src={offMusic} alt="" width={40} height={40} className="opacity-70" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
+                <div className="w-full max-w-[412px] px-5">
+                  <motion.button
+                    type="button"
+                    onClick={handleToggleMusic}
+                    aria-label={isPlaying ? "Matikan musik" : "Putar musik"}
+                    whileTap={{ scale: 0.9 }}
+                    whileHover={{ scale: 1.08 }}
+                    className="pointer-events-auto cursor-pointer rounded-full shadow-lg transition-transform"
+                  >
+                    <AnimatePresence mode="wait">
+                      {isPlaying ? (
+                        <motion.div
+                          key="onMusic"
+                          initial={{ opacity: 0, scale: 0.8, rotate: -45 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0.8, rotate: 45 }}
+                          transition={{ duration: 0.4, ease: "easeOut" }}
+                        >
+                          <Image src={onMusic} alt="" width={40} height={40} className="animate-spin-slow" />
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="offMusic"
+                          initial={{ opacity: 0, scale: 0.8, rotate: 45 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0.8, rotate: -45 }}
+                          transition={{ duration: 0.4, ease: "easeOut" }}
+                        >
+                          <Image src={offMusic} alt="" width={40} height={40} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.button>
+                </div>
+              </motion.div>
             )}
           </AnimatePresence>
 
-          <Section1
-            content={{
-              title: content?.section1?.title,
-              name: content?.section1?.name,
-              date: content?.section1?.date,
-              dateShort: content?.section1?.dateShort,
-              inviteTo: content?.section1?.inviteTo,
-              inviteName: content?.section1?.inviteName,
-            }}
-            onOpen={() => setIsOpen(true)}
-            audioRef={audioRef}
-          />
-          <Section2 content={content?.section2} />
-          <Section3 content={content?.section3} />
-          <Section4 content={content?.section4} />
-          <Section5 content={content?.section5} />
-          <Section6 content={content?.section6} />
-          <Section7 content={content?.section7} />
-          <Section8 content={content?.section8} greeting={[]} />
-          <Section9 content={content?.section9} />
+          <Section1 content={content.section1} onOpen={() => setIsOpen(true)} />
+          <Section2 content={content.section2} />
+          <Section3 content={content.section3} />
+          <Section4 content={content.section4} />
+          <Section5 content={content.section5} />
+          <Section6 content={content.section6} />
+          <Section7 content={content.section7} />
+          <Section8 content={content.section8} />
+          <div aria-hidden="true" className="h-[104px] w-full bg-bluenara-navy" />
+
           {isOpen && <MenuFloat />}
-        </div>
+        </main>
       </div>
     </MotionConfig>
   );

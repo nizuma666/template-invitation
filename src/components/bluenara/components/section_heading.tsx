@@ -1,20 +1,24 @@
+import IndicatorDots from "./indicator_dots";
+
 interface SectionHeadingProps {
-  kicker: string;
   title: string;
-  description?: string;
+  showIndicator?: boolean;
+  compact?: boolean;
   className?: string;
 }
 
-export default function SectionHeading({ kicker, title, description, className }: SectionHeadingProps) {
+export default function SectionHeading({
+  title,
+  showIndicator = true,
+  compact = false,
+  className,
+}: SectionHeadingProps) {
   return (
-    <div className={`flex flex-col items-center text-center ${className ?? ""}`}>
-      <p className="font-corsiva text-bluenara text-subheading1">{kicker}</p>
-      <h2 className="font-playfair text-bluenara-dark text-heading1 font-semibold leading-tight">{title}</h2>
-      {description ? (
-        <p className="font-quicksand text-bodytext2 text-neutral-text4 mt-3 max-w-[300px] leading-relaxed">
-          {description}
-        </p>
-      ) : null}
+    <div className={`flex w-full flex-col items-center ${compact ? "gap-4" : "gap-6"} ${className ?? ""}`}>
+      {showIndicator ? <IndicatorDots /> : null}
+      <h2 className="w-full text-center font-charmonman text-[24px] font-bold leading-[30px] text-neutral-text5">
+        {title}
+      </h2>
     </div>
   );
 }

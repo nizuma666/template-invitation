@@ -1,34 +1,54 @@
+"use client";
 import Image from "next/image";
-import Rings from "!/bluenara/rings_home.svg";
+import ArunaraLogo from "!/bluenara/arunara-logo.svg";
+import Leaf from "!/bluenara/leaf.png";
 
-const Outside = ({ name, date }: { name?: string; date?: string }) => {
+interface OutsideProps {
+  name?: string;
+  date?: string;
+}
+
+const Outside = ({ name, date }: OutsideProps) => {
+  const dateText = (date ?? "12.12.2026").replace(/[.\/-]/g, " ");
+
   return (
-    <div className="w-full flex-col lg:flex justify-between hidden bg-bluenara-background bg-no-repeat h-screen sticky top-0 overflow-hidden">
-      <div className="bg-bluenara/10 w-full rounded-b-full absolute -top-[55vh] h-[75vh]" />
+    <aside
+      aria-hidden="true"
+      className="relative hidden h-dvh flex-1 shrink-0 select-none overflow-hidden bg-white lg:sticky lg:top-0 lg:block"
+    >
+      <div className="absolute inset-0 bg-bluenara-navy/30" />
 
-      <div className="relative flex flex-col items-center justify-center h-[45vh] gap-4">
-        <div className="bg-bluenara flex items-center justify-center size-[140px] rounded-full z-10 shadow-lg">
-          <Image src={Rings} alt="Bluenara" width={76} height={80} />
+      {/* Top ellipse */}
+      <div className="absolute left-1/2 top-[-52%] h-[79%] aspect-[1094/724] -translate-x-1/2 rounded-full bg-white/50" />
+
+      {/* Bottom ellipses */}
+      <div className="absolute left-1/2 top-[85.5%] h-[61.7%] aspect-square -translate-x-1/2 rounded-full bg-white/50" />
+      <div className="absolute left-1/2 top-[78.95%] h-[61.7%] aspect-square -translate-x-1/2 rounded-full bg-white/50" />
+
+      {/* Logo circle */}
+      <div className="absolute left-1/2 top-[19.63%] flex h-[13.08%] aspect-square -translate-x-1/2 items-center justify-center rounded-full bg-bluenara-blue">
+        <Image src={ArunaraLogo} alt="" width={94} height={34} className="h-auto w-[78%]" />
+      </div>
+
+      {/* Couple name & date */}
+      <div className="absolute left-1/2 top-[46.46%] flex -translate-x-1/2 flex-col items-center">
+        <p className="whitespace-nowrap text-center font-allura text-[50.57px] font-normal leading-[40.5px] text-neutral-text5">
+          {name ?? "Aruna & Bara"}
+        </p>
+        <div className="flex items-center justify-center gap-[19px]">
+          <span className="block size-[7px] rounded-full bg-neutral-text5" />
+          <span className="whitespace-nowrap text-center font-quicksand text-[17px] font-medium leading-[23.7px] text-neutral-text5">
+            {dateText}
+          </span>
+          <span className="block size-[7px] rounded-full bg-neutral-text5" />
         </div>
-        <p className="font-corsiva text-bluenara text-subheading1 z-10">The Wedding Of</p>
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-2 relative z-10">
-        <p className="text-bluenara-dark font-playfair text-[46px] leading-tight text-center px-6">
-          {name || "Aruna & Bara"}
-        </p>
-        <p className="text-bluenara flex items-center font-quicksand">
-          <span className="size-[8px] mr-2 rounded-full bg-bluenara block" />
-          {date || "12.12.2026"}
-          <span className="size-[8px] ml-2 rounded-full bg-bluenara block" />
-        </p>
+      {/* Leaf ornament */}
+      <div className="absolute left-1/2 top-[73.83%] h-[27.15%] aspect-[120/249] -translate-x-1/2">
+        <Image src={Leaf} alt="" fill sizes="120px" className="object-contain object-top" />
       </div>
-
-      <div className="relative flex w-full flex-col h-[35vh]">
-        <div className="bg-bluenara/10 w-[70%] xl:w-[50%] absolute h-[50vh] -bottom-[30vh] left-[50%] rounded-t-full -translate-x-1/2" />
-        <div className="bg-bluenara/5 w-[85%] xl:w-[65%] absolute h-[50vh] -bottom-[38vh] left-[50%] rounded-t-full -translate-x-1/2" />
-      </div>
-    </div>
+    </aside>
   );
 };
 

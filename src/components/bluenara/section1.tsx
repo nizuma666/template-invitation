@@ -122,8 +122,8 @@ export default function Section1({ content, onOpen }: Section1Props) {
       </div>
 
       {/* Opened hero */}
-      <div className="relative flex min-h-[100dvh] w-full flex-col">
-        <div className="relative z-10 flex flex-col items-center px-10 pt-[148px]">
+      <div className="relative flex min-h-[100dvh] w-full flex-col justify-between">
+        <div className="relative z-10 flex flex-col items-center px-10 flex-1 justify-center">
           <motion.div
             initial={{ opacity: 0, y: 12, scale: 0.86 }}
             animate={isCoverOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.86 }}
@@ -166,7 +166,7 @@ export default function Section1({ content, onOpen }: Section1Props) {
             initial={{ opacity: 0, y: 16 }}
             animate={isCoverOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={isCoverOpen ? { duration: 0.7, ease: easeOut, delay: 0.24 } : { duration: 0.2 }}
-            className="mt-10"
+            className="mt-4"
           >
             <CountdownTimer targetDate={content.countdownDate} />
           </motion.div>
@@ -195,7 +195,7 @@ export default function Section1({ content, onOpen }: Section1Props) {
           animate={isCoverOpen ? { y: "0%" } : { y: "100%" }}
           transition={isCoverOpen ? { duration: 0.8, ease: easeOut, delay: 0.34 } : { duration: 0 }}
           aria-hidden={!isCoverOpen}
-          className="relative z-10 mt-auto w-full bg-bluenara-navy px-6 py-4"
+          className="relative z-10 w-full bg-bluenara-navy px-6 py-4"
         >
           <div className="flex flex-col gap-4">
             <IndicatorDots align="left" />

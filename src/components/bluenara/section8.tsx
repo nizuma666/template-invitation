@@ -52,7 +52,7 @@ export default function Section8({ content }: { content: any }) {
 
         <div className="flex items-center justify-center gap-4">
           <a
-            href={content?.instagramUrl ?? "https://instagram.com/arunara"}
+            href={content?.instagramUrl ?? "https://instagram.com/arunara.undangan"}
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-7 items-center justify-center gap-1 rounded-[16px] bg-white px-2 py-1 font-quicksand text-[14px] font-semibold leading-[16px] text-bluenara-blue transition-transform duration-200 hover:scale-105 active:scale-95"

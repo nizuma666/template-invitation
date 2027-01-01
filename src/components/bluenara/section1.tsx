@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Mail } from "lucide-react";
 import Rings from "!/bluenara/rings_home.svg";
@@ -83,6 +83,9 @@ function PhotoBackdrop() {
 export default function Section1({ content, onOpen }: Section1Props) {
   const [isCoverOpen, setIsCoverOpen] = useState(false);
   const [guestName, setGuestName] = useState(content.inviteName);
+  const [titleStartY, setTitleStartY] = useState(0);
+  const coverTitleRef = useRef<HTMLDivElement>(null);
+  const openTitleRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const to = new URLSearchParams(window.location.search).get("to");
@@ -90,6 +93,18 @@ export default function Section1({ content, onOpen }: Section1Props) {
   }, []);
 
   const handleOpenInvite = () => {
+    if (isCoverOpen) return;
+
+    const coverRect = coverTitleRef.current?.getBoundingClientRect();
+    const openRect = openTitleRef.current?.getBoundingClientRect();
+
+    if (coverRect && openRect) {
+      const isVisible = coverRect.bottom > 0 && coverRect.top < window.innerHeight;
+      setTitleStartY(isVisible ? coverRect.top - openRect.top : 16);
+    } else {
+      setTitleStartY(16);
+    }
+
     setIsCoverOpen(true);
     onOpen();
   };
@@ -101,16 +116,20 @@ export default function Section1({ content, onOpen }: Section1Props) {
   const easeOut = [0.22, 1, 0.36, 1] as const;
 
   return (
-    <section id="hero" className="relative w-full overflow-hidden">
+    <section id="hero" className="relative w-full overflow-hidden bg-bluenara-overlay">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-dvh">
+        <PhotoBackdrop />
+      </div>
+
       {/* Opened hero */}
       <div className="relative flex min-h-[100dvh] w-full flex-col">
-        <PhotoBackdrop />
-
         <div className="relative z-10 flex flex-col items-center px-10 pt-[148px]">
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.96 }}
-            animate={isCoverOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.96 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.35 }}
+            initial={{ opacity: 0, y: 12, scale: 0.86 }}
+            animate={isCoverOpen ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.86 }}
+            transition={
+              isCoverOpen ? { duration: 0.8, ease: easeOut, delay: 0.1 } : { duration: 0.2 }
+            }
           >
             <motion.div
               animate={{ y: [0, -5, 0] }}
@@ -121,9 +140,21 @@ export default function Section1({ content, onOpen }: Section1Props) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isCoverOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.5 }}
+            ref={openTitleRef}
+            initial="closed"
+            animate={isCoverOpen ? "open" : "closed"}
+            custom={titleStartY}
+            variants={{
+              closed: { opacity: 0, y: 0, transition: { duration: 0.2 } },
+              open: (startY: number) => ({
+                opacity: 1,
+                y: [startY, 0],
+                transition: {
+                  opacity: { duration: 0.2, ease: "easeOut", delay: 0.03 },
+                  y: { duration: 0.8, ease: easeOut, delay: 0.03 },
+                },
+              }),
+            }}
             className="mt-[39px] flex w-full max-w-[332px] flex-col items-center gap-2 text-center text-white"
           >
             <p className="font-akatab text-[18px] font-normal leading-[22px]">{content.title}</p>
@@ -134,7 +165,7 @@ export default function Section1({ content, onOpen }: Section1Props) {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={isCoverOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-            transition={{ duration: 0.8, ease: easeOut, delay: 0.7 }}
+            transition={isCoverOpen ? { duration: 0.7, ease: easeOut, delay: 0.24 } : { duration: 0.2 }}
             className="mt-10"
           >
             <CountdownTimer targetDate={content.countdownDate} />
@@ -147,7 +178,7 @@ export default function Section1({ content, onOpen }: Section1Props) {
           aria-label="Geser ke bagian mempelai"
           initial={{ opacity: 0 }}
           animate={isCoverOpen ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.6, delay: 1.05 }}
+          transition={isCoverOpen ? { duration: 0.55, ease: "easeOut", delay: 0.6 } : { duration: 0.2 }}
           className="absolute right-[10px] top-[390px] z-20 cursor-pointer"
         >
           <motion.span
@@ -160,9 +191,10 @@ export default function Section1({ content, onOpen }: Section1Props) {
         </motion.button>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isCoverOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8, ease: easeOut, delay: 0.85 }}
+          initial={{ y: "100%" }}
+          animate={isCoverOpen ? { y: "0%" } : { y: "100%" }}
+          transition={isCoverOpen ? { duration: 0.8, ease: easeOut, delay: 0.34 } : { duration: 0 }}
+          aria-hidden={!isCoverOpen}
           className="relative z-10 mt-auto w-full bg-bluenara-navy px-6 py-4"
         >
           <div className="flex flex-col gap-4">
@@ -179,16 +211,13 @@ export default function Section1({ content, onOpen }: Section1Props) {
         {!isCoverOpen && (
           <motion.div
             key="cover"
-            initial={{ y: 0 }}
-            exit={{ y: "-100%" }}
-            transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
-            className="absolute inset-0 z-40 flex flex-col items-center overflow-y-auto px-10 pb-20 pt-[46px]"
+            exit={{ opacity: 0, transition: { duration: 0.42, ease: "easeInOut" } }}
+            className="absolute inset-x-0 top-0 z-40 flex h-dvh flex-col items-center overflow-y-auto overscroll-contain px-6 pb-[clamp(24px,8.72dvh,80px)] pt-[clamp(20px,5.02dvh,46px)]"
           >
-            <PhotoBackdrop />
-
             <motion.div
               initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={{ y: -14, transition: { duration: 0.42, ease: easeOut } }}
               transition={{ duration: 0.7, ease: "easeOut" }}
               className="relative z-10 flex h-6 items-center justify-center"
             >
@@ -198,8 +227,9 @@ export default function Section1({ content, onOpen }: Section1Props) {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
+              exit={{ scale: 0.86, y: -10, transition: { duration: 0.42, ease: easeOut } }}
               transition={{ duration: 0.8, ease: easeOut, delay: 0.15 }}
-              className="relative z-10 mt-[106px]"
+              className="relative z-10 mt-[clamp(24px,11.56dvh,106px)]"
             >
               <motion.div
                 animate={{ y: [0, -4, 0] }}
@@ -210,21 +240,26 @@ export default function Section1({ content, onOpen }: Section1Props) {
             </motion.div>
 
             <motion.div
+              ref={coverTitleRef}
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.1, ease: "easeOut" } }}
               transition={{ duration: 0.8, ease: easeOut, delay: 0.3 }}
-              className="relative z-10 mt-[28px] flex w-full max-w-[332px] flex-col items-center gap-2 text-center text-white"
+              className="relative z-10 mt-[clamp(16px,3.05dvh,28px)] flex w-full max-w-[332px] flex-col items-center gap-2 text-center text-white"
             >
               <p className="font-akatab text-[18px] font-normal leading-[22px]">{content.title}</p>
               <h1 className="font-charmonman text-[36px] font-bold leading-[55px]">{content.name}</h1>
               <p className="font-alice text-[24px] font-normal leading-[27.4px]">{content.dateShort}</p>
             </motion.div>
 
+            <div aria-hidden="true" className="min-h-4 w-full flex-1" />
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={{ y: 20, transition: { duration: 0.42, ease: easeOut } }}
               transition={{ duration: 0.8, ease: easeOut, delay: 0.45 }}
-              className="relative z-10 mt-auto flex w-full max-w-[332px] flex-col items-center gap-8"
+              className="relative z-10 flex w-full max-w-[332px] flex-col items-center gap-[clamp(16px,3.49dvh,32px)]"
             >
               <div className="flex w-full flex-col items-center gap-2 text-center text-white">
                 <p className="font-akatab text-[16px] font-semibold leading-[22px]">{content.inviteTo}</p>
